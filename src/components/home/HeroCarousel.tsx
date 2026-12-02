@@ -3,8 +3,9 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, ChevronLeft, ChevronRight, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, ShieldCheck, Sparkles, Gift } from 'lucide-react';
 import { MarketingBanner } from '@/types/marketing-cms.types';
+import { isHolidaySeasonActive } from '@/lib/utils/holiday';
 
 interface HeroCarouselProps {
   banners?: MarketingBanner[];
@@ -44,6 +45,8 @@ export function HeroCarousel({ banners = [] }: HeroCarouselProps) {
   // Filter only active eligible banners; fallback to permanent system banner if empty
   const activeBanners = banners.filter(b => b && b.status === 'active');
   const slides: MarketingBanner[] = activeBanners.length > 0 ? activeBanners : [SYSTEM_DEFAULT_BANNER];
+
+  const isHoliday = isHolidaySeasonActive();
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
@@ -96,6 +99,17 @@ export function HeroCarousel({ banners = [] }: HeroCarouselProps) {
       aria-roledescription="carousel"
       aria-label="Promotional Hero Showcase"
     >
+      {/* Subtle Christmas & New Year Festive Backdrop Accents */}
+      {isHoliday && (
+        <div className="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
+          <div className="absolute -top-10 right-1/4 w-80 h-80 bg-gradient-to-br from-rose-200/25 via-pink-100/15 to-transparent rounded-full blur-3xl" />
+          <div className="absolute top-8 left-8 text-rose-300/40 text-xl animate-pulse">❄</div>
+          <div className="absolute top-24 right-16 text-rose-300/30 text-base">❄</div>
+          <div className="absolute bottom-20 left-1/4 text-amber-300/40 text-sm">✨</div>
+          <div className="absolute top-1/3 right-1/3 text-rose-200/35 text-xs">❄</div>
+        </div>
+      )}
+
       <div className="w-[94%] sm:w-[90%] md:w-[85%] max-w-[85%] mx-auto relative">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center min-h-[440px]">
           {/* Left Content Area (7 Cols) */}
@@ -103,12 +117,21 @@ export function HeroCarousel({ banners = [] }: HeroCarouselProps) {
             key={`content-${currentSlide.id}-${currentIndex}`}
             className="lg:col-span-7 space-y-6 text-center lg:text-left z-10 animate-in fade-in slide-in-from-left-2 duration-500"
           >
-            {/* Tagline Badge */}
-            {currentSlide.badge_text && (
-              <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-light border border-brand/20 text-brand text-xs font-semibold tracking-wider uppercase shadow-xs">
-                <span>{currentSlide.badge_text.replace(/^[✨🌟⭐*•\s]+/, '')}</span>
-              </div>
-            )}
+            {/* Seasonal Tagline Badge */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+              {isHoliday ? (
+                <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-rose-50 via-pink-50 to-amber-50/80 border border-rose-200/80 text-[11px] font-semibold text-rose-800 shadow-2xs">
+                  <span>🎄</span>
+                  <span>Christmas & New Year Celebration</span>
+                  <span className="text-rose-300">•</span>
+                  <span className="text-amber-800 font-medium">Warmth & Glow ✨</span>
+                </div>
+              ) : currentSlide.badge_text ? (
+                <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-light border border-brand/20 text-brand text-xs font-semibold tracking-wider uppercase shadow-xs">
+                  <span>{currentSlide.badge_text.replace(/^[✨🌟⭐*•\s]+/, '')}</span>
+                </div>
+              ) : null}
+            </div>
 
             {/* Display Headline */}
             <h1 className="font-display font-bold text-3xl sm:text-5xl lg:text-5xl text-text-main leading-[1.15] tracking-tight">
@@ -156,6 +179,14 @@ export function HeroCarousel({ banners = [] }: HeroCarouselProps) {
             className="lg:col-span-5 relative animate-in fade-in zoom-in-95 duration-500"
           >
             <div className="relative mx-auto max-w-md lg:max-w-none aspect-[4/3] sm:aspect-square rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-surface-muted">
+              {/* Christmas & New Year Gift Tag */}
+              {isHoliday && (
+                <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 bg-surface/95 backdrop-blur-md px-3 py-1 rounded-full border border-rose-200/90 shadow-sm flex items-center gap-1.5 text-[11px] font-bold text-rose-800">
+                  <Gift className="w-3.5 h-3.5 text-rose-600" />
+                  <span>Holiday Care Gift 🎀</span>
+                </div>
+              )}
+
               {/* Desktop Image */}
               <div className="hidden sm:block absolute inset-0">
                 <Image

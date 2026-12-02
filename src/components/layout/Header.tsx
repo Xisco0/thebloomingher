@@ -7,11 +7,13 @@ import Image from 'next/image';
 import { Search, ShoppingBag, Heart, Menu, X, ChevronDown, User, ArrowRight } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { formatNaira } from '@/lib/utils/currency';
+import { isHolidaySeasonActive } from '@/lib/utils/holiday';
 
 export function Header() {
   const { totalItemsCount, openCart, subtotal, wishlist } = useCart();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const isHoliday = isHolidaySeasonActive();
 
   useEffect(() => {
     setMounted(true);
@@ -48,7 +50,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-30 bg-surface/95 backdrop-blur-md border-b border-border shadow-subtle">
-      <div className="w-[94%] sm:w-[90%] md:w-[85%] max-w-[85%] mx-auto">
+      <div className="w-[94%] sm:w-[92%] lg:w-[94%] xl:w-[90%] 2xl:w-[85%] max-w-7xl mx-auto">
         <div className="flex items-center justify-between h-16 sm:h-20 gap-2 sm:gap-4">
           {/* Mobile Menu Button */}
           <button
@@ -72,9 +74,16 @@ export function Header() {
               />
             </div>
             <div className="flex flex-col flex-shrink-0">
-              <span className="font-display font-semibold text-sm xs:text-base sm:text-lg lg:text-xl text-text-main tracking-tight group-hover:text-brand transition-colors whitespace-nowrap">
-                TheBloomingHer
-              </span>
+              <div className="flex items-center gap-1.5">
+                <span className="font-display font-semibold text-sm xs:text-base sm:text-lg lg:text-xl text-text-main tracking-tight group-hover:text-brand transition-colors whitespace-nowrap">
+                  TheBloomingHer
+                </span>
+                {isHoliday && (
+                  <span className="text-xs select-none" title="Season's Greetings" aria-hidden="true">
+                    🎄
+                  </span>
+                )}
+              </div>
               <span className="text-[9px] sm:text-[10px] uppercase tracking-wider text-brand font-medium -mt-0.5 sm:-mt-1 whitespace-nowrap">
                 Care & Wellness
               </span>
@@ -82,7 +91,7 @@ export function Header() {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-5 xl:gap-7 font-medium text-sm text-text-main flex-shrink-0">
+          <nav className="hidden lg:flex items-center gap-4 xl:gap-6 font-medium text-sm text-text-main flex-shrink-0">
             <Link href="/" className="hover:text-brand transition-colors whitespace-nowrap">
               Home
             </Link>

@@ -677,7 +677,7 @@ let marketingBannersState: MarketingBanner[] = [
     title: 'Upgrade Your Monthly Cycle Care with',
     highlighted_title: '10% Off Your Entire Order.',
     subtitle: 'Stock up on premium organic cotton pads, medical-grade menstrual cups, womb wellness teas, and hygiene essentials. Free Lagos doorstep delivery over ₦40,000.',
-    badge_text: 'LIMITED TIME PROMO • USE CODE BLOOM10',
+    badge_text: 'WELCOME OFFER • USE CODE BLOOM10',
     banner_type: 'promotion',
     placement: 'homepage_hero',
     primary_cta: {
