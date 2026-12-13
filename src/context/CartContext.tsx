@@ -25,7 +25,7 @@ interface CartContextType {
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
-const FREE_SHIPPING_THRESHOLD = 40000; // ₦40,000 Free Shipping Rule
+const FREE_SHIPPING_THRESHOLD = 50000; // ₦50,000 Free Shipping Rule
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);

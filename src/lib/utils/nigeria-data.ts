@@ -111,22 +111,37 @@ export function normalizeNigerianPhone(phone: string): { isValid: boolean; forma
 
 export const DELIVERY_RATES = {
   LAGOS_STANDARD: 2500,
-  FREE_SHIPPING_THRESHOLD: 40000,
+  FREE_SHIPPING_THRESHOLD: 50000,
   NATIONWIDE_STANDARD: 4500,
   STORE_PICKUP: 0,
 };
 
-export function calculateDeliveryFee(state: string, deliveryType: 'shipping' | 'pickup', subtotal: number): number {
+export interface DeliveryRateOverrides {
+  lagosFee?: number;
+  nationwideFee?: number;
+  freeShippingThreshold?: number;
+}
+
+export function calculateDeliveryFee(
+  state: string,
+  deliveryType: 'shipping' | 'pickup',
+  subtotal: number,
+  rates?: DeliveryRateOverrides
+): number {
   if (deliveryType === 'pickup') {
     return DELIVERY_RATES.STORE_PICKUP;
   }
 
+  const lagosFee = rates?.lagosFee ?? DELIVERY_RATES.LAGOS_STANDARD;
+  const nationwideFee = rates?.nationwideFee ?? DELIVERY_RATES.NATIONWIDE_STANDARD;
+  const freeThreshold = rates?.freeShippingThreshold ?? DELIVERY_RATES.FREE_SHIPPING_THRESHOLD;
+
   const isLagos = state.toLowerCase().includes('lagos') || state === 'LA';
 
   if (isLagos) {
-    return subtotal >= DELIVERY_RATES.FREE_SHIPPING_THRESHOLD ? 0 : DELIVERY_RATES.LAGOS_STANDARD;
+    return subtotal >= freeThreshold ? 0 : lagosFee;
   }
 
   // Other Nigerian States
-  return DELIVERY_RATES.NATIONWIDE_STANDARD;
+  return nationwideFee;
 }

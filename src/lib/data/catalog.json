@@ -1818,8 +1818,8 @@
     }
   ],
   "homepage_config": {
-    "announcementText": "Free delivery on orders above ₦40,000 | Thoughtful Care for Every Day",
-    "freeShippingThreshold": 40000,
+    "announcementText": "Free delivery on orders above ₦50,000 | Thoughtful Care for Every Day",
+    "freeShippingThreshold": 50000,
     "heroSlides": [
       {
         "id": "hero-1",

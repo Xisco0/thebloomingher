@@ -102,11 +102,34 @@ export class CheckoutService {
       });
     }
 
-    // Delivery fee calculation based on server rule
+    // Delivery fee calculation based on admin site settings (DB first, fallback to memory store)
+    let siteSettings = cmsStore.getSiteSettings();
+    try {
+      const { data: dbSettings, error } = await supabaseAdmin
+        .from('site_settings')
+        .select('lagos_delivery_fee, nationwide_delivery_fee, free_shipping_threshold')
+        .eq('id', 'primary')
+        .maybeSingle();
+
+      if (!error && dbSettings) {
+        siteSettings = {
+          ...siteSettings,
+          lagos_delivery_fee: Number(dbSettings.lagos_delivery_fee),
+          nationwide_delivery_fee: Number(dbSettings.nationwide_delivery_fee),
+          free_shipping_threshold: Number(dbSettings.free_shipping_threshold),
+        };
+      }
+    } catch {}
+
     const deliveryFee = calculateDeliveryFee(
       data.shippingAddress.state,
       data.deliveryType,
-      subtotal
+      subtotal,
+      {
+        lagosFee: siteSettings.lagos_delivery_fee,
+        nationwideFee: siteSettings.nationwide_delivery_fee,
+        freeShippingThreshold: siteSettings.free_shipping_threshold,
+      }
     );
 
     // Dynamic Discount validation from database / CMS configuration

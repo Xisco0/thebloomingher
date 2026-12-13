@@ -52,18 +52,18 @@ export default function ShippingPolicyPage() {
             We prioritize fast fulfillment for all wellness essentials. Orders placed and confirmed <strong>before 12:00 PM (WAT)</strong> Monday through Saturday qualify for <strong>Same-Day Delivery</strong> across Lagos State. Orders placed after 12:00 PM are dispatched for delivery within <strong>24 to 48 hours</strong>.
           </p>
           <p>
-            For orders below ₦40,000, a standard flat delivery fee of <strong>₦2,500</strong> applies within Lagos.
+            For orders below ₦50,000, a standard flat delivery fee of <strong>₦2,500</strong> applies within Lagos.
           </p>
         </section>
 
-        {/* Section 2: Free Lagos Delivery (Above ₦40,000) */}
+        {/* Section 2: Free Lagos Delivery (Above ₦50,000) */}
         <section className="space-y-3">
           <div className="flex items-center gap-2 text-text-main">
             <Gift className="w-5 h-5 text-emerald-600 flex-shrink-0" />
-            <h2 className="font-display font-semibold text-lg">2. Free Lagos Delivery (Orders Above ₦40,000)</h2>
+            <h2 className="font-display font-semibold text-lg">2. Free Lagos Delivery (Orders Above ₦50,000)</h2>
           </div>
           <p>
-            All orders with a subtotal of <strong>₦40,000 or above</strong> automatically qualify for <strong>100% Free Doorstep Delivery</strong> across all Lagos State Local Government Areas. This discount is applied automatically in your shopping cart without requiring any promo code.
+            All orders with a subtotal of <strong>₦50,000 or above</strong> automatically qualify for <strong>100% Free Doorstep Delivery</strong> across all Lagos State Local Government Areas. This discount is applied automatically in your shopping cart without requiring any promo code.
           </p>
         </section>
 

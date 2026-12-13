@@ -2,6 +2,7 @@ import React from 'react';
 import { catalogService, cmsService } from '@/services';
 import { HeroCarousel } from '@/components/home/HeroCarousel';
 import { TrustBadges } from '@/components/home/TrustBadges';
+import { SeasonalPromoStrip } from '@/components/home/SeasonalPromoStrip';
 import { CategoryGrid } from '@/components/home/CategoryGrid';
 import { PromoSplitBanners } from '@/components/home/PromoSplitBanners';
 import { BestSellersSection } from '@/components/home/BestSellersSection';
@@ -63,6 +64,9 @@ export default async function HomePage() {
 
       {/* 2. Value & Trust Badges Strip */}
       <TrustBadges />
+
+      {/* 2b. Subtle Modular Seasonal Strip (Active Nov 20 – Jan 7) */}
+      <SeasonalPromoStrip />
 
       {/* 3. Shop By Category Showcase */}
       <CategoryGrid categories={categories} />

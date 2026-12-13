@@ -24,7 +24,7 @@ export function AnnouncementBar() {
             ) : (
               <span>
                 {isHoliday && <span className="mr-1">🎄</span>}
-                Free delivery on orders above <strong>₦40,000</strong> across Lagos | Add{' '}
+                Free delivery on orders above <strong>₦50,000</strong> across Lagos | Add{' '}
                 <span className="underline decoration-brand-light font-bold">
                   {formatNaira(amountUntilFreeShipping)}
                 </span>{' '}

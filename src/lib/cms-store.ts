@@ -221,7 +221,7 @@ let discountsState: DiscountCoupon[] = [
     code: 'FREESHIP40K',
     type: 'fixed_amount',
     value: 2500,
-    min_spend: 40000,
+    min_spend: 50000,
     usage_limit: 200,
     usage_count: 19,
     is_active: true,
@@ -248,7 +248,7 @@ let promotionsState: PromotionCampaign[] = [
   },
   {
     id: 'promo-2',
-    title: 'Free Lagos Delivery on Orders Over ₦40,000',
+    title: 'Free Lagos Delivery on Orders Over ₦50,000',
     slug: 'free-lagos-delivery',
     description: 'Shop your monthly feminine essentials and enjoy automatic free doorstep delivery.',
     cta_text: 'Claim Free Delivery',
@@ -274,7 +274,7 @@ let faqsState: FAQ[] = [
   {
     id: 'faq-free-shipping',
     question: 'How much is delivery, and how do I qualify for free shipping?',
-    answer: 'Standard flat-rate delivery in Lagos is ₦2,500. However, all orders with a subtotal of ₦40,000 or above automatically qualify for 100% Free Doorstep Delivery anywhere in Lagos State.',
+    answer: 'Standard flat-rate delivery in Lagos is ₦2,500. However, all orders with a subtotal of ₦50,000 or above automatically qualify for 100% Free Doorstep Delivery anywhere in Lagos State.',
     category: 'delivery',
     is_active: true,
     is_published: true,
@@ -431,7 +431,7 @@ let siteSettingsState: SiteSettings = {
   instagram_url: 'https://instagram.com/thebloomingher',
   facebook_url: 'https://facebook.com/thebloomingher',
   tiktok_url: 'https://tiktok.com/@thebloomingher',
-  free_shipping_threshold: 40000,
+  free_shipping_threshold: 50000,
   lagos_delivery_fee: 2500,
   nationwide_delivery_fee: 5000,
   site_title: 'TheBloomingHer Care & Wellness | Empowering Women\'s Health & Comfort',
@@ -440,8 +440,8 @@ let siteSettingsState: SiteSettings = {
 };
 
 let homepageConfigState: HomepageConfig = {
-  announcementText: 'FREE Lagos Doorstep Delivery on orders over ₦40,000 | Same-Day Lagos Dispatch Available',
-  freeShippingThreshold: 40000,
+  announcementText: 'FREE Lagos Doorstep Delivery on orders over ₦50,000 | Same-Day Lagos Dispatch Available',
+  freeShippingThreshold: 50000,
   heroSlides: [
     {
       id: 'slide-1',
@@ -540,7 +540,7 @@ let auditLogsState: AuditLogEntry[] = [
     admin_email: 'admin@thebloomingher.com',
     action: 'SETTINGS_SAVED',
     resource: 'site_settings',
-    details: { free_shipping_threshold: 40000 },
+    details: { free_shipping_threshold: 50000 },
     created_at: new Date(Date.now() - 3600000 * 4).toISOString(),
   },
 ];
@@ -676,7 +676,7 @@ let marketingBannersState: MarketingBanner[] = [
     internal_name: 'Hero 2 - Welcome 10% Discount Promotion',
     title: 'Upgrade Your Monthly Cycle Care with',
     highlighted_title: '10% Off Your Entire Order.',
-    subtitle: 'Stock up on premium organic cotton pads, medical-grade menstrual cups, womb wellness teas, and hygiene essentials. Free Lagos doorstep delivery over ₦40,000.',
+    subtitle: 'Stock up on premium organic cotton pads, medical-grade menstrual cups, womb wellness teas, and hygiene essentials. Free Lagos doorstep delivery over ₦50,000.',
     badge_text: 'WELCOME OFFER • USE CODE BLOOM10',
     banner_type: 'promotion',
     placement: 'homepage_hero',
@@ -777,7 +777,7 @@ let marketingBannersState: MarketingBanner[] = [
 let marketingAnnouncementsState: MarketingAnnouncement[] = [
   {
     id: 'ann-1',
-    message: 'Free Lagos Doorstep Delivery on orders above ₦40,000 | Same-Day Lagos Dispatch Available',
+    message: 'Free Lagos Doorstep Delivery on orders above ₦50,000 | Same-Day Lagos Dispatch Available',
     link_url: '/products',
     link_text: 'Shop Now',
     placement: 'top_bar',

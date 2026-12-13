@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
     description:
       category.seo_description ||
       category.description ||
-      `Shop authentic ${category.name} products in Lagos and across Nigeria. Fast delivery and free shipping over ₦40,000.`,
+      `Shop authentic ${category.name} products in Lagos and across Nigeria. Fast delivery and free shipping over ₦50,000.`,
     alternates: {
       canonical: `/categories/${category.slug}`,
     },

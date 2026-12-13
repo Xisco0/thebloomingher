@@ -99,6 +99,26 @@ function CheckoutContent() {
 
   // Delivery & Contact State
   const [deliveryType, setDeliveryType] = useState<'shipping' | 'pickup'>('shipping');
+  const [deliveryRates, setDeliveryRates] = useState({
+    lagosFee: DELIVERY_RATES.LAGOS_STANDARD,
+    nationwideFee: DELIVERY_RATES.NATIONWIDE_STANDARD,
+    freeShippingThreshold: DELIVERY_RATES.FREE_SHIPPING_THRESHOLD,
+  });
+
+  useEffect(() => {
+    fetch('/api/settings', { cache: 'no-store' })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success && data.settings) {
+          setDeliveryRates({
+            lagosFee: Number(data.settings.lagos_delivery_fee ?? DELIVERY_RATES.LAGOS_STANDARD),
+            nationwideFee: Number(data.settings.nationwide_delivery_fee ?? DELIVERY_RATES.NATIONWIDE_STANDARD),
+            freeShippingThreshold: Number(data.settings.free_shipping_threshold ?? DELIVERY_RATES.FREE_SHIPPING_THRESHOLD),
+          });
+        }
+      })
+      .catch(() => {});
+  }, []);
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -160,7 +180,7 @@ function CheckoutContent() {
   }, [paymentErrorParam]);
 
   // Live recalculations
-  const deliveryFee = calculateDeliveryFee(formData.state, deliveryType, subtotal);
+  const deliveryFee = calculateDeliveryFee(formData.state, deliveryType, subtotal, deliveryRates);
   const discountAmount = appliedDiscount ? appliedDiscount.amount : 0;
   const grandTotal = Math.max(0, subtotal + deliveryFee - discountAmount);
 
@@ -646,9 +666,9 @@ function CheckoutContent() {
                   <div>
                     <h3 className="font-semibold text-text-main">Direct Delivery</h3>
                     <p className="text-xs text-text-muted mt-0.5">
-                      {subtotal >= DELIVERY_RATES.FREE_SHIPPING_THRESHOLD
-                        ? 'FREE Lagos Delivery (Over ₦40,000)'
-                        : '₦2,500 Lagos | ₦4,500 Other States'}
+                      {subtotal >= deliveryRates.freeShippingThreshold
+                        ? `FREE Lagos Delivery (Over ${formatNaira(deliveryRates.freeShippingThreshold)})`
+                        : `${formatNaira(deliveryRates.lagosFee)} Lagos | ${formatNaira(deliveryRates.nationwideFee)} Other States`}
                     </p>
                   </div>
                 </button>
